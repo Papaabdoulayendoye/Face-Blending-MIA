@@ -1,0 +1,40 @@
+dataset:
+  input_dir: "data/real_faces"
+  output_dir: "outputs/synth_k3_dirichlet"
+  image_size: 224
+  k: 3
+  weights: "dirichlet"
+  num_identities: 100
+  images_per_identity: 20
+  train_split: 0.8
+  seed: 42
+  method: "multiband"
+  multiband_levels: 4
+  color_correction: true
+
+training:
+  architecture: "resnet18"
+  epochs: 20
+  batch_size: 128
+  lr: 0.005
+  weight_decay: 0.0
+  val_split: 0.1
+  early_stop_patience: 5
+  amp: false
+  num_workers: 0
+  seed: 42
+  defense: "dpsgd"
+  
+  # DP-SGD specific
+  epsilon: 3.0
+  delta: 1e-5
+  max_grad_norm: 1.0
+
+mia:
+  loss_based:
+    enabled: true
+  shadow_model:
+    enabled: true
+    n_shadows: 2
+    features: ["top1_conf", "loss"]
+    attack_model: "logistic_regression"

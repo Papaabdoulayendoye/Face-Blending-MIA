@@ -1,0 +1,19 @@
+model_name: "ResNet-18 (synthetic IDs)"
+version: "0.1"
+training_data: "Identités blendées k≥2 (donneurs CelebA/FFHQ)"
+metrics:
+  utility:
+    top1: null
+    f1_macro: null
+  privacy:
+    mia_precision: null
+    auc: null
+    advantage: null
+    epsilon: null
+    delta: null
+limitations:
+  - Fuite d'appartenance possible
+  - Biais démographiques potentiels
+intended_use:
+  - Recherche
+  - Évaluation de confidentialité

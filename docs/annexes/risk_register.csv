@@ -1,0 +1,9 @@
+id,description,probability,impact,mitigation
+R1,Dataset license/use restriction (CelebA/FFHQ),M,H,Legal review early; cite & restrict to research; DPIA
+R2,MIA precision > 55% (privacy failure),M,H,Increase k & uniform weights; regularization; early stopping; DP-SGD; report transparently
+R3,Landmark/blending failures (artifacts),M,M,Quality filters (SSIM/symmetry); retries; landmark thresholds
+R4,GPU budget/memory overrun,M,M,Use ResNet-18; AMP; grad accumulation; fewer epochs; reuse shadow configs
+R5,Data residency violation outside EU,L,H,EU-only storage; DLP; audit transfers; SCC if needed
+R6,Non-reproducibility,M,M,Locked env; CI; fixed seeds; DVC on-prem; idempotent scripts
+R7,Demographic bias,M,M,Stratified sampling; descriptive fairness audits
+R8,Weak metrics or misinterpretation,L,M,Multiple metrics (AUC, advantage, precision@k); bootstrap CIs

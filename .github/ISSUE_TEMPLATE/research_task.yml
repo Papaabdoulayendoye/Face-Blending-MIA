@@ -1,0 +1,35 @@
+name: Research Task
+description: Template pour une tâche R&D (blending/MIA/évaluation)
+title: "[TASK] Titre concis"
+labels: ["research", "priority-medium"]
+assignees: []
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: Contexte
+      description: Lien vers protocole/section du repo
+    validations:
+      required: true
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation
+      options:
+        - label: Script génère N images synthétiques + métadonnées validées
+        - label: Tests unitaires blending (>95% fidélité warp) passent
+        - label: MIA (shadow + loss) produit AUC/precision avec IC bootstrap
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes
+      value: |
+        1) Extraction repères (Dlib/face_alignment)
+        2) Triangulation + warp
+        3) Blending + correction photométrique
+        4) Sauvegarde + index metadata
+  - type: input
+    id: effort
+    attributes:
+      label: Effort estimé (jours)
+      placeholder: "3"
