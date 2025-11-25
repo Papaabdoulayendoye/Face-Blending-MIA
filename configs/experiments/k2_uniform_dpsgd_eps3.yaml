@@ -1,0 +1,15 @@
+# Config expérimental DP-SGD pour k=2, poids uniformes
+dataset:
+  k: 2
+  weights: "uniform"
+  method: "multiband"
+  image_size: 224
+  num_identities: 100
+  images_per_identity: 20
+  train_split: 0.8
+  seed: 42
+  multiband_levels: 4
+  color_correction: true
+
+# Ce fichier est utilisé uniquement pour la génération du dataset ;
+# le DP-SGD est contrôlé par les paramètres de train_dp.py

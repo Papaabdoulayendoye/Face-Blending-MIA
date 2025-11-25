@@ -137,7 +137,7 @@ def main():
     criterion = nn.CrossEntropyLoss(reduction='none', label_smoothing=args.label_smoothing)
     optimizer = optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     scaler = torch.cuda.amp.GradScaler(enabled=args.amp)
-
+    #scaler = torch.amp.GradScaler('cuda',args.amp)
     # Train with optional early stopping
     best_val_loss = float('inf')
     best_state = None
