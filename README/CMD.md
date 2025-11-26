@@ -16,6 +16,10 @@ Sous **Git Bash** (MINGW64), il faut aussi définir `PYTHONPATH=.` devant les co
 # Créer l'environnement
 conda env create -f env.yml
 
+#Installer certain package indispensable
+# conda install pytorch torchvision cudatoolkit -c pytorch
+conda install pytorch torchvision pytorch-cuda=11.8 -c pytorch -c nvidia
+   
 # Activer l'environnement
 conda activate faceblend-mia
 ```

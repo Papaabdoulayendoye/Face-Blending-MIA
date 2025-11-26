@@ -1,6 +1,7 @@
 import argparse
 import os
 import random
+from pprint import pprint
 
 import numpy as np
 import torch
@@ -190,7 +191,7 @@ def main():
         json.dump(res, f, indent=2)
 
     print(f"Shadow-model MIA results saved to {out_path}")
-
+    pprint(res, indent=2)
 
 if __name__ == "__main__":
     main()

@@ -4,8 +4,8 @@ dataset:
   image_size: 224
   k: 3
   weights: "uniform"
-  num_identities: 20
-  images_per_identity: 10
+  num_identities: 100
+  images_per_identity: 20
   train_split: 0.8
   seed: 42
   method: "multiband"

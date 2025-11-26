@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+from pprint import pprint
 
 import numpy as np
 from sklearn.metrics import roc_auc_score, precision_score, recall_score
@@ -120,7 +121,7 @@ def main():
         json.dump(res, f, indent=2)
 
     print(f"Loss-based MIA results saved to {out_path}")
-
+    pprint(res, indent=2)
 
 if __name__ == "__main__":
     main()
