@@ -1,0 +1,4 @@
+# Generated artifacts
+outputs/
+*/__pycache__/
+*.pyc
