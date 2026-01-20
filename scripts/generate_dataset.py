@@ -87,12 +87,23 @@ def main():
     with open(meta_path, "w", encoding="utf-8") as meta_f:
         synthetic_ids = [f"synthetic_id_{i:05d}" for i in range(num_ids)]
         for sid in synthetic_ids:
-            # split
-            split = "train" if random.random() < train_split else "test"
-            cls_dir = os.path.join(output_dir, split, sid)
-            ensure_dir(cls_dir)
+            # ensure we can have both train and test samples for this identity
+            if imgs_per_id < 2:
+                raise ValueError("images_per_identity / imgs_per_id must be >= 2 to have train and test samples per identity.")
+
+            # decide per-image split indices for this identity
+            indices = list(range(imgs_per_id))
+            random.shuffle(indices)
+            n_train = int(round(train_split * imgs_per_id))
+            # guarantee at least 1 train and 1 test image
+            n_train = max(1, min(n_train, imgs_per_id - 1))
+            train_indices = set(indices[:n_train])
 
             for j in range(imgs_per_id):
+                split = "train" if j in train_indices else "test"
+                cls_dir = os.path.join(output_dir, split, sid)
+                ensure_dir(cls_dir)
+
                 donors = random.sample(files, k)
                 w = sample_weights(k, mode=weight_mode)
                 try:
